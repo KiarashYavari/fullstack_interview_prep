@@ -30,3 +30,16 @@ FROM employees
 WHERE age >= 25 AND department IN ('Engineering', 'Sales')
 ORDER BY salary DESC
 LIMIT 2 OFFSET 2;
+------------------------
+-- Write a SQL query that calculates the following statistics for employees who are 25 years old or older:
+-- - Total number of employees as employee_count.
+-- - Total salary as total_salary.
+-- - Average salary as average_salary.
+-- - Highest salary as highest_salary.
+-- - Number of distinct departments as department_count.
+
+SELECT COUNT(*) AS employee_count, SUM(salary) AS total_salary,
+  AVG(salary) AS average_salary, MAX(salary) AS highest_salary,
+  COUNT(DISTINCT department) AS department_count
+FROM employees
+WHERE age >= 25
