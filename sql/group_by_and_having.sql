@@ -36,6 +36,45 @@ HAVING SUM(salary) > 100000;
 -- Engineering	350000
 -- Sales	      140000
 -------------------------------------------
+-- 1
+-- FROM
+-- Retrieve data from tables
+-- |
+-- |
+
+-- 2
+-- WHERE
+-- Filter individual rows
+-- |
+-- |
+
+-- 3
+-- GROUP BY
+-- Group remaining rows
+-- |
+-- |
+
+-- 4
+-- HAVING
+-- Filter aggregated groups
+-- |
+-- |
+
+-- 5
+-- SELECT
+-- Produce output columns
+-- |
+-- |
+
+-- 6
+-- ORDER BY
+-- Sort results
+-- |
+-- |
+
+-- 7
+-- LIMIT / OFFSET
+-- Apply pagination
 
 -- id	name	  department	salary	age
 -- 1	Alice	  Engineering	120000	28
