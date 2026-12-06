@@ -35,3 +35,19 @@ HAVING SUM(salary) > 100000;
 -- department	  total_salary
 -- Engineering	350000
 -- Sales	      140000
+-------------------------------------------
+
+-- id	name	  department	salary	age
+-- 1	Alice	  Engineering	120000	28
+-- 2	Bob	    Sales	      75000	  32
+-- 3	Charlie	Engineering	95000	  25
+-- 4	David	  Marketing	  85000	  35
+-- 5	Emma	  Engineering	135000	30
+-- 6	Frank	  Sales	      65000	  24
+
+-- Write a SQL query that:
+-- 1. Groups employees by department.
+-- 2. Calculates the number of employees as employee_count.
+-- 3. Calculates the average salary as average_salary.
+-- 4. Calculates the total salary as total_salary.
+-- 5. Sorts the results by average salary in descending order.
