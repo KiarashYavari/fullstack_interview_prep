@@ -90,3 +90,10 @@ HAVING SUM(salary) > 100000;
 -- 3. Calculates the average salary as average_salary.
 -- 4. Calculates the total salary as total_salary.
 -- 5. Sorts the results by average salary in descending order.
+
+SELECT department, COUNT(*) AS employee_count,
+  AVG(salary) AS average_salary,
+  SUM(salary) AS total_salary
+From employees
+Group BY department
+ORDER BY average_salary DESC;
