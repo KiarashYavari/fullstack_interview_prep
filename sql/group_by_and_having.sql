@@ -97,3 +97,23 @@ SELECT department, COUNT(*) AS employee_count,
 From employees
 Group BY department
 ORDER BY average_salary DESC;
+
+----------------------------------------
+-- Requirements
+-- Write a SQL query that:
+-- 1. Considers only employees aged 25 or older.
+-- 2. Groups employees by department.
+-- 3. Calculates employee_count, average_salary, and total_salary.
+-- 4. Includes only departments with at least two qualifying employees.
+-- 5. Includes only departments whose average salary is at least $90,000.
+-- 6. Sorts the results by total salary in descending order.
+
+SELECT department,
+  count(*) AS employee_count, AVG(salary) AS average_salary,
+  SUM(salary) AS total_salary
+From employees
+WHERE age >= 25
+GROUP BY department
+HAVING COUNT(*) >= 2 AND AVG(salary) >= 90000
+ORDER BY total_salary DESC;
+
