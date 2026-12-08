@@ -117,3 +117,32 @@ GROUP BY department
 HAVING COUNT(*) >= 2 AND AVG(salary) >= 90000
 ORDER BY total_salary DESC;
 
+---------------------------------------
+-- Table orders
+-- order_id	customer_id	   amount status
+-- 1	        101	          120	  completed
+-- 2	        102	          200	  completed
+-- 3	        101	          180	  completed
+-- 4	        103	          500	  cancelled
+-- 5	        102	          150	  completed
+-- 6	        101	          400	  pending
+-- 7	        103	          250	  completed
+-- 8	        104	          100	  completed
+-- 9	        104	          50	  completed
+--10	        102	          300	  complete
+
+-- Write a SQL query that:
+-- 1. Considers only completed orders.
+-- 2. Groups orders by customer.
+-- 3. Returns customer_id, order_count, total_spent, and average_order_amount.
+-- 4. Includes only customers who have completed at least two orders.
+-- 5. Includes only customers whose total spending is at least $250.
+-- 6. Sorts customers by total spending in descending order.
+
+SELECT customer_id, COUNT(*) AS order_count, SUM(amount) AS total_spent,
+  AVG(amount) AS average_order_amount
+FROM orders
+WHERE status='completed'
+GROUP BY customer_id
+HAVING COUNT(*) >= 2 AND SUM(amount) >= 250
+ORDER BY total_spent DESC;
