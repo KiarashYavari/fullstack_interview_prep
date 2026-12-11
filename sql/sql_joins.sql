@@ -101,3 +101,27 @@ ORDER BY total_spent DESC;
 -- customer_id	name	order_count	 total_spent	 average_order_amount
 -- 102	        Bob	        2	      350	            175
 -- 101	        Alice	    2	      300	            150
+-------------------------------------
+-- Write a SQL query that:
+-- 1. Joins customers with their orders.
+-- 2. Considers only completed orders.
+-- 3. Groups the results by city.
+-- 4. Calculates the number of unique customers who placed completed orders as customer_count.
+-- 5. Calculates the number of completed orders as order_count.
+-- 6. Calculates total spending as total_revenue.
+-- 7. Includes only cities with at least two completed orders and total revenue of at least $300.
+-- 8. Sorts by total revenue in descending order.
+
+-- expected output:
+-- city	    customer_count	order_count	total_revenue
+-- San Jose	    2	            3	            550
+-- Cupertino	1	            2	            350
+
+SELECT c.city, COUNT(DISTINCT c.customer_id) AS customer_count, SUM(o.amount) AS total_revenue, COUNT(o.order_id) AS order_count
+FROM customers c
+JOIN orders o
+    ON c.customer_id = o.customer_id
+WHERE o.status = 'completed'
+GROUP BY city
+HAVING COUNT(customer_id) >= 2 AND SUM(o.amount) >= 300
+ORDER BY total_revenue DESC;
